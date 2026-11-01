@@ -249,13 +249,9 @@ static void coolant_settings_load (void)
     if((coolant_temp_port == IOPORT_UNASSIGNED || a_in.claim(&a_in, &coolant_temp_port, "Coolant temperature", (pin_cap_t){})) &&
          d_in.claim(&d_in, &coolant_ok_port, "Coolant ok", (pin_cap_t){ .irq_mode = IRQ_Mode_Change })) {
 
-#if NGC_PARAMETERS_ENABLE
-
         ngc_virtual_ro_param_add("_laser_coolant_ok", _coolant_ok);
         if(coolant_temp_port != IOPORT_UNASSIGNED)
             ngc_virtual_ro_param_add("_laser_coolant_temp", _coolant_temp);
-
-#endif
 
         on_realtime_report = grbl.on_realtime_report;
         grbl.on_realtime_report = onRealtimeReport;
